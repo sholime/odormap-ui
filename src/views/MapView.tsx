@@ -166,9 +166,10 @@ export function MapView({ language, currentUserId, focus: startFocus }: Props) {
   );
 }
 
-// How far a dot may be moved from its report's rounded place, in degrees: just under half of the
-// API's 0.002° rounding step, so the dot stays inside the same ~200 m square.
-const SPREAD = 0.0009;
+// How far a dot may be moved from its report's rounded place, in degrees (about 55 m north-south
+// and 40 m east-west here). With the API's rounding (at most ~135 m), a dot is then at most
+// about 200 m from where the report was really sent.
+const SPREAD = 0.0005;
 
 /**
  * Where a report's dot goes: its rounded place, moved by an amount taken from the report's id.
