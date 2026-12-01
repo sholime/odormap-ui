@@ -149,7 +149,7 @@ describe('Users', () => {
     render(<Users language="sr" currentUserId={adminId} onShowOnMap={() => {}} />);
     await userEvent.click(await screen.findByText('Ana Nagy'));
 
-    expect(screen.getByText('Ovo je vaš nalog. Menjate ga na stranici Moj nalog.')).toBeInTheDocument();
+    expect(screen.getByText('Ovo je Vaš nalog. Menjate ga na stranici Moj nalog.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Obrišite nalog' })).not.toBeInTheDocument();
   });
 });

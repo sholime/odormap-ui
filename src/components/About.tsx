@@ -21,14 +21,14 @@ const ABOUT = {
     intro:
       'Az OdorMap egy alkalmazás, amelyben a felhasználók bejelenthetik a környékükön érzett kellemetlen szagokat.',
     why: 'Minden bejelentés tárolja a helyet, az időpontot, a szag erősségét és az akkori időjárási adatokat. Minél több a bejelentés, annál pontosabban meghatározható a szag forrása.',
-    howTitle: 'Hogyan használd?',
+    howTitle: 'Hogyan használja?',
     steps: [
-      'Ha kellemetlen szagot érzel, nyisd meg az alkalmazást, és engedélyezd a helymeghatározást.',
-      'Válaszd ki a szag erősségét. A szag fajtáját és megjegyzést is hozzáadhatsz, ha szeretnél.',
-      'Küldd el a bejelentést. Az időpontot és az időjárási adatokat az alkalmazás magától hozzáadja.',
-      'Mindenki bejelentését a ☰ menüben, a „Bejelentések” alatt látod.',
+      'Ha kellemetlen szagot érez, nyissa meg az alkalmazást, és engedélyezze a helymeghatározást.',
+      'Válassza ki a szag erősségét. A szag fajtáját és megjegyzést is hozzáadhat, ha szeretne.',
+      'Küldje el a bejelentést. Az időpontot és az időjárási adatokat az alkalmazás magától hozzáadja.',
+      'Mindenki bejelentését a ☰ menüben, a „Bejelentések” alatt látja.',
     ],
-    tip: 'Csak azt a szagot jelentsd, amit most érzel, ne a korábbiakat.',
+    tip: 'Csak azt a szagot jelentse, amit most érez, ne a korábbiakat.',
   },
 };
 
