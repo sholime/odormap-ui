@@ -1,14 +1,11 @@
 // The privacy notice shown at sign-up.
 //
-// TODO before launch: name who is responsible for the data (a person or an
-// association) and how to contact them, in RESPONSIBLE below.
+// RESPONSIBLE names who is responsible for the data and how to contact them.
+// Change it here if the app is handed over to an association.
 
 import type { Language } from '@odormap/common';
 
-const RESPONSIBLE = {
-  sr: '[ime odgovorne osobe ili udruženja, kontakt email]',
-  hu: '[a felelős személy vagy egyesület neve, kapcsolattartó e-mail]',
-};
+const RESPONSIBLE = 'Miloš Marinković, odormap.app@gmail.com';
 
 export function PrivacyNotice({ language }: { language: Language }) {
   return language === 'hu' ? <Hungarian /> : <Serbian />;
@@ -34,7 +31,7 @@ function Serbian() {
         Nalog možeš da obrišeš u svakom trenutku, pod „Moj nalog”. Tvoje prijave tada ostaju na mapi, ali bez ikakve veze sa
         tobom i bez komentara.
       </p>
-      <p>Za podatke je odgovoran: {RESPONSIBLE.sr}.</p>
+      <p>Za podatke je odgovoran: {RESPONSIBLE}.</p>
     </div>
   );
 }
@@ -60,7 +57,7 @@ function Hungarian() {
         A fiókodat bármikor törölheted a „Fiókom” menüpontban. A bejelentéseid ekkor a térképen maradnak, de nem köthetők
         hozzád, és megjegyzés nélkül.
       </p>
-      <p>Az adatokért felelős: {RESPONSIBLE.hu}.</p>
+      <p>Az adatokért felelős: {RESPONSIBLE}.</p>
     </div>
   );
 }
