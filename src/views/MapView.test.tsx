@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { startBounds } from './MapView';
+import { spread, startBounds } from './MapView';
 
 const box = (south: number, north: number, west: number, east: number) => [
   { lat: south, lon: west },
@@ -50,5 +50,24 @@ describe('where the map starts', () => {
     expect(bounds.getCenter().lat).toBeCloseTo(46.1);
     expect(bounds.getNorth() - bounds.getSouth()).toBeCloseTo(0.3);
     expect(bounds.getEast() - bounds.getWest()).toBeCloseTo(0.5);
+  });
+});
+
+describe('spreading dots of reports from the same place', () => {
+  const at = (id: string) => ({ id, location: { lat: 45.816, lon: 19.636 } });
+
+  it('moves each report by its own amount, the same every time', () => {
+    const first = spread(at('019a9a3c-6b1e-7000-8000-0000000000b1'));
+    const second = spread(at('019a9a3c-6b1e-7000-8000-0000000000b2'));
+    expect(first).not.toEqual(second);
+    expect(spread(at('019a9a3c-6b1e-7000-8000-0000000000b1'))).toEqual(first);
+  });
+
+  it('keeps the dot close to the rounded place', () => {
+    for (let i = 0; i < 100; i++) {
+      const [lat, lon] = spread(at(`019a9a3c-6b1e-7000-8000-${String(i).padStart(12, '0')}`));
+      expect(Math.abs(lat - 45.816)).toBeLessThanOrEqual(0.0005);
+      expect(Math.abs(lon - 19.636)).toBeLessThanOrEqual(0.0005);
+    }
   });
 });
