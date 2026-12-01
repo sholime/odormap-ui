@@ -4,6 +4,7 @@
 // showing about as much as one area. When the location is not known, it starts on the area
 // chosen last time on "Reports", or else the first area. Reports elsewhere are seen by moving the map.
 // Each dot shows the strength (1 to 5) in its color; the person's own reports have a green ring.
+// When the person's location is found, it is shown as a blue dot, and the area they are in gets a green outline.
 // Locations of all reports are rounded to about 200 m by the API, so reports from the same
 // place would lie exactly on top of each other. Each dot is therefore moved a little, by its own
 // amount (see spread), so all of them can be seen and tapped.
@@ -45,6 +46,8 @@ export function MapView({ language, currentUserId, focus: startFocus }: Props) {
   const layers = useLayers();
   const pageOpen = layers.layers.length > 0;
   const [focus, setFocus] = useState(startFocus);
+  // Where the person is, if found.
+  const [here, setHere] = useState<Point>();
   const mapBox = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map>(null);
 
@@ -76,6 +79,7 @@ export function MapView({ language, currentUserId, focus: startFocus }: Props) {
         ]);
         const all = lists.flat();
         setReports(all);
+        if (point) setHere(point);
         if (!started.current && !startFocus) {
           map.current?.fitBounds(startBounds(known, point, all), { padding: [30, 30], maxZoom: 14 });
         }
@@ -126,6 +130,38 @@ export function MapView({ language, currentUserId, focus: startFocus }: Props) {
     // layers.open is a new function on every render, but does the same each time.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reports, filters, areas, t]);
+
+  // Show where the person is, and the outline of the area they are in.
+  useEffect(() => {
+    if (!map.current || !here) return;
+    const area = findAreaFor(here, areas);
+    // The blue dot is on top of the report dots, so it is never hidden.
+    const shapes: L.Layer[] = [
+      L.marker([here.lat, here.lon], {
+        icon: L.divIcon({ className: '', html: '<span class="you-are-here"></span>', iconSize: [40, 40] }),
+        zIndexOffset: 1000,
+        title: t.youAreHere,
+        keyboard: false,
+      }),
+    ];
+    if (area) {
+      const outline = area.boundary.map((p): [number, number] => [p.lat, p.lon]);
+      shapes.unshift(
+        L.polygon(outline, {
+          color: '#2f6f4f',
+          weight: 1.5,
+          opacity: 0.6,
+          dashArray: '6 4',
+          fillOpacity: 0.03,
+          interactive: false,
+        }),
+      );
+    }
+    const layer = L.layerGroup(shapes).addTo(map.current);
+    return () => {
+      layer.remove();
+    };
+  }, [here, areas, t]);
 
   // Leaflet needs to measure the map again when it is shown after a report was open.
   // Then it moves close to the place asked for, if any.

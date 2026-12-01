@@ -58,6 +58,7 @@ export const TEXTS = {
     coordinates: 'Koordinate',
     roundedLocation: 'Lokacija je zaokružena na oko 200 m, da se ne vidi tačna adresa.',
     openMap: 'Otvori na mapi',
+    youAreHere: 'Ti si ovde',
 
     // Admin
     admin: 'Administracija',
@@ -215,6 +216,7 @@ export const TEXTS = {
     coordinates: 'Koordináták',
     roundedLocation: 'A hely kb. 200 m-re kerekítve, hogy a pontos cím ne látsszon.',
     openMap: 'Megnyitás térképen',
+    youAreHere: 'Itt vagy',
 
     // Admin
     admin: 'Adminisztráció',
