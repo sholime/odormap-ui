@@ -13,18 +13,24 @@
 // The map is Leaflet with OpenStreetMap tiles (free; the map must name OpenStreetMap, which
 // Leaflet does in the corner).
 
-import { useEffect, useRef, useState } from 'react';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import { findAreaFor, type Area, type Language, type Point, type PublicReport } from '@odormap/common';
-import { api } from '../api';
-import { LayerStack, useLayers } from '../components/Layers';
-import { ReportFilters } from '../components/ReportFilters';
-import { applyFilters, periodRange, useFilters } from '../filters';
-import { currentPoint } from '../location';
-import { TEXTS } from '../texts';
-import { withUndefinedArea } from '../undefinedArea';
-import { AREA_KEY } from './Reports';
+import { useEffect, useRef, useState } from "react";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import {
+  findAreaFor,
+  type Area,
+  type Language,
+  type Point,
+  type PublicReport,
+} from "@odormap/common";
+import { api } from "../api";
+import { LayerStack, useLayers } from "../components/Layers";
+import { ReportFilters } from "../components/ReportFilters";
+import { applyFilters, periodRange, useFilters } from "../filters";
+import { currentPoint } from "../location";
+import { TEXTS } from "../texts";
+import { withUndefinedArea } from "../undefinedArea";
+import { AREA_KEY } from "./Reports";
 
 // Where the map is while the location is being found: Bačka Topola.
 const START = { lat: 45.815, lon: 19.635, zoom: 12 };
@@ -57,7 +63,9 @@ export function MapView({ language, currentUserId, focus: startFocus }: Props) {
   // The part of the map on screen: the counts above the map are of the reports in it.
   const [view, setView] = useState<L.LatLngBounds>();
   const inView = (list: PublicReport[] | undefined) =>
-    list && view ? list.filter((r) => view.contains([r.location.lat, r.location.lon])) : list;
+    list && view
+      ? list.filter((r) => view.contains([r.location.lat, r.location.lon]))
+      : list;
   // The first load decides where the map starts; later ones (another period) leave it where it is.
   const started = useRef(false);
 
@@ -73,7 +81,11 @@ export function MapView({ language, currentUserId, focus: startFocus }: Props) {
           started.current ? undefined : currentPoint(),
           Promise.all(
             withUndefinedArea(known, language).map((a) =>
-              api.reports(a.areaId, range.from.toISOString(), range.to.toISOString()),
+              api.reports(
+                a.areaId,
+                range.from.toISOString(),
+                range.to.toISOString(),
+              ),
             ),
           ),
         ]);
@@ -81,7 +93,10 @@ export function MapView({ language, currentUserId, focus: startFocus }: Props) {
         setReports(all);
         if (point) setHere(point);
         if (!started.current && !startFocus) {
-          map.current?.fitBounds(startBounds(known, point, all), { padding: [30, 30], maxZoom: 14 });
+          map.current?.fitBounds(startBounds(known, point, all), {
+            padding: [30, 30],
+            maxZoom: 14,
+          });
         }
         started.current = true;
       })
@@ -93,13 +108,17 @@ export function MapView({ language, currentUserId, focus: startFocus }: Props) {
   // Create the map once.
   useEffect(() => {
     if (!mapBox.current) return;
-    map.current = L.map(mapBox.current).setView([START.lat, START.lon], START.zoom);
+    map.current = L.map(mapBox.current).setView(
+      [START.lat, START.lon],
+      START.zoom,
+    );
     const m = map.current;
-    m.on('moveend', () => setView(m.getBounds()));
+    m.on("moveend", () => setView(m.getBounds()));
     setView(m.getBounds());
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      attribution:
+        '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(map.current);
     return () => {
       map.current?.remove();
@@ -110,18 +129,25 @@ export function MapView({ language, currentUserId, focus: startFocus }: Props) {
   // Put a dot for each report, and show them all (stronger ones on top).
   useEffect(() => {
     if (!map.current || !shown) return;
-    const areaName = (id: string) => areas.find((a) => a.areaId === id)?.name ?? t.unknownArea;
+    const areaName = (id: string) =>
+      areas.find((a) => a.areaId === id)?.name ?? t.unknownArea;
     const dots = [...shown]
       .sort((a, b) => a.strength - b.strength)
       .map((report) =>
         L.marker(spread(report), {
           icon: L.divIcon({
-            className: '',
-            html: `<span class="strength-badge map-dot s${report.strength}${report.isMine ? ' mine' : ''}">${report.strength}</span>`,
+            className: "",
+            html: `<span class="strength-badge map-dot s${report.strength}${report.isMine ? " mine" : ""}">${report.strength}</span>`,
             iconSize: [30, 30],
           }),
           title: t.reportShort,
-        }).on('click', () => layers.open({ kind: 'report', report, areaName: areaName(report.areaId) })),
+        }).on("click", () =>
+          layers.open({
+            kind: "report",
+            report,
+            areaName: areaName(report.areaId),
+          }),
+        ),
       );
     const layer = L.layerGroup(dots).addTo(map.current);
     return () => {
@@ -138,15 +164,31 @@ export function MapView({ language, currentUserId, focus: startFocus }: Props) {
     // The blue dot is on top of the report dots, so it is never hidden.
     const shapes: L.Layer[] = [
       L.marker([here.lat, here.lon], {
-        icon: L.divIcon({ className: '', html: '<span class="you-are-here"></span>', iconSize: [40, 40] }),
+        icon: L.divIcon({
+          className: "",
+          html: '<span class="you-are-here"></span>',
+          iconSize: [40, 40],
+        }),
         zIndexOffset: 1000,
         title: t.youAreHere,
         keyboard: false,
       }),
     ];
     if (area) {
-      const outline = area.boundary.map((p): [number, number] => [p.lat, p.lon]);
-      shapes.unshift(L.polygon(outline, { color: '#2f6f4f', weight: 3, fillOpacity: 0.04, interactive: false }));
+      const outline = area.boundary.map((p): [number, number] => [
+        p.lat,
+        p.lon,
+      ]);
+      shapes.unshift(
+        L.polygon(outline, {
+          color: "#2f6f4f",
+          weight: 1.5,
+          opacity: 0.6,
+          dashArray: "6 4",
+          fillOpacity: 0.03,
+          interactive: false,
+        }),
+      );
     }
     const layer = L.layerGroup(shapes).addTo(map.current);
     return () => {
@@ -164,7 +206,7 @@ export function MapView({ language, currentUserId, focus: startFocus }: Props) {
 
   return (
     // While a page is open the screen scrolls like the others; the map's fixed height would hide its bottom.
-    <main className={pageOpen ? 'screen' : 'screen map-screen'}>
+    <main className={pageOpen ? "screen" : "screen map-screen"}>
       <LayerStack
         language={language}
         base="map"
@@ -182,7 +224,12 @@ export function MapView({ language, currentUserId, focus: startFocus }: Props) {
           onChange={setFilters}
           total={inView(reports)?.length}
           shown={inView(shown)?.length}
-          newest={reports?.reduce((a, r) => (r.observedAt > a ? r.observedAt : a), '') || undefined}
+          newest={
+            reports?.reduce(
+              (a, r) => (r.observedAt > a ? r.observedAt : a),
+              "",
+            ) || undefined
+          }
           overlay
         />
         {!range && <p className="error">{t.dateRangeTooLong}</p>}
@@ -202,33 +249,51 @@ const SPREAD = 0.0005;
  * Where a report's dot goes: its rounded place, moved by an amount taken from the report's id.
  * Every report gets its own amount, and the same one on every load, so dots don't jump around.
  */
-export function spread(report: Pick<PublicReport, 'id' | 'location'>): [number, number] {
+export function spread(
+  report: Pick<PublicReport, "id" | "location">,
+): [number, number] {
   // A simple string hash (FNV-1a) of the id gives two numbers between 0 and 1.
   let hash = 2166136261;
-  for (const char of report.id) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+  for (const char of report.id)
+    hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
   const first = (hash & 0xffff) / 0xffff;
   const second = (hash >>> 16) / 0xffff;
-  return [report.location.lat + (first * 2 - 1) * SPREAD, report.location.lon + (second * 2 - 1) * SPREAD];
+  return [
+    report.location.lat + (first * 2 - 1) * SPREAD,
+    report.location.lon + (second * 2 - 1) * SPREAD,
+  ];
 }
 
 /** The part of the map to show first (see the top of this file). */
-export function startBounds(areas: Area[], point: Point | undefined, reports: PublicReport[]): L.LatLngBounds {
+export function startBounds(
+  areas: Area[],
+  point: Point | undefined,
+  reports: PublicReport[],
+): L.LatLngBounds {
   const here = point && findAreaFor(point, areas);
   const saved = areas.find((a) => a.areaId === localStorage.getItem(AREA_KEY));
   const area = point ? here : (saved ?? areas[0]);
   if (area) {
     // The area's reports, if it has any (an area's box is much bigger than its town), else the whole area.
     const inArea = reports.filter((r) => r.areaId === area.areaId);
-    const points = inArea.length > 0 ? inArea.map((r) => r.location) : area.boundary;
+    const points =
+      inArea.length > 0 ? inArea.map((r) => r.location) : area.boundary;
     return L.latLngBounds(points.map((p) => [p.lat, p.lon]));
   }
   if (!point) return L.latLngBounds([[START.lat, START.lon]]).pad(0.1);
 
   // Outside the known areas: as much around the person as an average area covers.
-  const sizes = areas.map((a) => L.latLngBounds(a.boundary.map((p) => [p.lat, p.lon])));
+  const sizes = areas.map((a) =>
+    L.latLngBounds(a.boundary.map((p) => [p.lat, p.lon])),
+  );
   const average = (size: (b: L.LatLngBounds) => number) =>
-    sizes.length ? sizes.reduce((sum, b) => sum + size(b), 0) / sizes.length : 0.2;
+    sizes.length
+      ? sizes.reduce((sum, b) => sum + size(b), 0) / sizes.length
+      : 0.2;
   const halfLat = average((b) => b.getNorth() - b.getSouth()) / 2;
   const halfLon = average((b) => b.getEast() - b.getWest()) / 2;
-  return L.latLngBounds([point.lat - halfLat, point.lon - halfLon], [point.lat + halfLat, point.lon + halfLon]);
+  return L.latLngBounds(
+    [point.lat - halfLat, point.lon - halfLon],
+    [point.lat + halfLat, point.lon + halfLon],
+  );
 }
