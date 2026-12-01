@@ -966,6 +966,16 @@ button.report-item {
   z-index: 0;
 }
 
+/* Where the person is on the map: a blue dot with a light halo, as in most map apps. */
+.you-are-here {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1a73e8 0 7px, #fff 7px 10px, rgb(26 115 232 / 0.18) 10px);
+  pointer-events: none;
+}
+
 /* A report on the map: the strength badge, smaller, with a white ring (green for your own). */
 .strength-badge.map-dot {
   width: 30px;
