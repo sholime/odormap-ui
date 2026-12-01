@@ -53,6 +53,6 @@ describe('MyReports', () => {
     );
     render(<MyReports language="sr" onOpen={() => {}} />);
 
-    expect(await screen.findByText('Još nemaš nijednu prijavu.')).toBeInTheDocument();
+    expect(await screen.findByText('Još nemate nijednu prijavu.')).toBeInTheDocument();
   });
 });

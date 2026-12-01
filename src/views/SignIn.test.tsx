@@ -23,7 +23,7 @@ describe('SignIn', () => {
     const onLoggedIn = vi.fn();
     render(<SignIn language="sr" isGuest={false} onLoggedIn={onLoggedIn} />);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Nastavi bez naloga' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Nastavite bez naloga' }));
     expect(screen.getByRole('heading', { name: 'Obaveštenje o privatnosti' })).toBeInTheDocument();
     expect(fetch).not.toHaveBeenCalled();
 
@@ -38,7 +38,7 @@ describe('SignIn', () => {
     const onLoggedIn = vi.fn();
     render(<SignIn language="sr" isGuest={false} onLoggedIn={onLoggedIn} />);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Nastavi bez naloga' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Nastavite bez naloga' }));
 
     expect(onLoggedIn).toHaveBeenCalled();
   });
@@ -51,7 +51,7 @@ describe('SignIn', () => {
 
     await userEvent.type(screen.getByLabelText('Email'), 'ana@example.com');
     await userEvent.type(screen.getByLabelText('Lozinka'), 'secret123');
-    await userEvent.click(screen.getByRole('button', { name: 'Prijavi se' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Prijavite se' }));
 
     expect(onLoggedIn).toHaveBeenCalled();
     expect(screen.queryByRole('button', { name: 'Prihvatam i nastavljam' })).not.toBeInTheDocument();

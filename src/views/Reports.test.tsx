@@ -44,13 +44,13 @@ describe('Reports', () => {
     expect(screen.getByText('14 km/h, iz pravca SZ')).toBeInTheDocument();
     expect(screen.getByText('6,4 °C')).toBeInTheDocument();
     expect(screen.getByText('1018 hPa')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Otvori na mapi' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Otvorite na mapi' }));
     expect(showOnMap).toHaveBeenCalledWith({ lat: 45.816, lon: 19.632 });
     expect(screen.queryByRole('tab', { name: 'Sve prijave' })).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: '‹ Nazad na prijave' }));
     expect(await screen.findByRole('tab', { name: 'Sve prijave' })).toBeInTheDocument();
-    expect(screen.queryByText('Otvori na mapi')).not.toBeInTheDocument();
+    expect(screen.queryByText('Otvorite na mapi')).not.toBeInTheDocument();
   });
 
   it("shows everyone's reports with comments and marks the person's own", async () => {
@@ -74,7 +74,7 @@ describe('Reports', () => {
     expect(await screen.findByText('„Ne može da se otvori prozor”')).toBeInTheDocument();
     const mine = screen.getByText('„Kod škole”').closest('.report-item')!;
     expect(mine).toHaveClass('mine');
-    expect(screen.getAllByText('Tvoja')).toHaveLength(1);
+    expect(screen.getAllByText('Vaša')).toHaveLength(1);
   });
 
   it('switches to the "My reports" tab', async () => {
@@ -84,7 +84,7 @@ describe('Reports', () => {
 
     await userEvent.click(screen.getByRole('tab', { name: 'Moje prijave' }));
 
-    expect(await screen.findByText('Još nemaš nijednu prijavu.')).toBeInTheDocument();
+    expect(await screen.findByText('Još nemate nijednu prijavu.')).toBeInTheDocument();
     expect(fetch.mock.calls.some(([url]) => String(url).endsWith('/reports/mine'))).toBe(true);
   });
 
@@ -95,7 +95,7 @@ describe('Reports', () => {
     render(<Reports language="sr" currentUserId="me" onShowOnMap={() => {}} />);
 
     await userEvent.click(await screen.findByRole('button', { name: /Sva područja/ }));
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Pretraži područja' }), 'novi');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Pretražite područja' }), 'novi');
     expect(screen.queryByRole('button', { name: 'Bačka Topola' })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Novi Sad' }));
 
@@ -188,9 +188,9 @@ describe('Reports', () => {
     );
     render(<Reports language="sr" currentUserId="me" onShowOnMap={() => {}} />);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Prikaži prijave odavde' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Prikažite prijave odavde' }));
 
     expect(await screen.findByRole('button', { name: /Zrenjanin/, expanded: false })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Prikaži prijave odavde' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Prikažite prijave odavde' })).not.toBeInTheDocument();
   });
 });

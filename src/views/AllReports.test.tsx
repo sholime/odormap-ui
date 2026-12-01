@@ -87,7 +87,7 @@ describe('AllReports', () => {
     expect(screen.getByText('Obrisan nalog')).toBeInTheDocument();
     await userEvent.click(screen.getByText('Trulo meso'));
     expect(screen.getByRole('button', { name: '‹ Nazad na pregled prijava' })).toBeVisible();
-    await userEvent.click(screen.getByRole('button', { name: 'Vidi korisnika' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Pogledajte korisnika' }));
 
     // The user's page opens on top of the report, with a way back to it.
     expect(await screen.findByRole('button', { name: '‹ Nazad na prijavu' })).toBeVisible();

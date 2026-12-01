@@ -9,12 +9,12 @@ const ABOUT = {
     why: 'Svaka prijava čuva mesto, vreme, jačinu neprijatnog mirisa i meteorološke prilike u tom trenutku. Što više prijava, to preciznije možemo da otkrijemo izvor neprijatnog mirisa.',
     howTitle: 'Kako se koristi?',
     steps: [
-      'Kada osetiš neprijatan miris, otvori aplikaciju i dozvoli lokaciju.',
-      'Izaberi jačinu mirisa. Vrstu mirisa i komentar možeš da dodaš ako želiš.',
-      'Pošalji prijavu. Vreme i meteorološke prilike se dodaju sami.',
-      'Prijave svih korisnika vidiš u meniju ☰, pod „Prijave”.',
+      'Kada osetite neprijatan miris, otvorite aplikaciju i dozvolite lokaciju.',
+      'Izaberite jačinu mirisa. Vrstu mirisa i komentar možete da dodate ako želite.',
+      'Pošaljite prijavu. Vreme i meteorološke prilike se dodaju sami.',
+      'Prijave svih korisnika vidite u meniju ☰, pod „Prijave”.',
     ],
-    tip: 'Prijavljuj samo miris koji osećaš sada, ne onaj od ranije.',
+    tip: 'Prijavljujte samo miris koji osećate sada, ne onaj od ranije.',
   },
   hu: {
     title: 'Mi az OdorMap?',

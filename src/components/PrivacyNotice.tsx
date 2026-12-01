@@ -19,17 +19,17 @@ function Serbian() {
       </p>
       <p>Čuvamo:</p>
       <ul>
-        <li>tvoj email i ime, ako napraviš nalog (gost nema ni jedno ni drugo);</li>
+        <li>vaš email i ime, ako napravite nalog (gost nema ni jedno ni drugo);</li>
         <li>za svaku prijavu: tačnu lokaciju, vreme, jačinu i vrstu mirisa, komentar i vremenske prilike u tom trenutku.</li>
       </ul>
       <p>
-        Drugi korisnici vide prijave i komentare, ali bez tvog imena. Samo administratori vide ko je poslao prijavu, da bi
-        mogli da provere prijave i spreče zloupotrebu. Lokaciju svi u aplikaciji, pa i ti, vide zaokruženu na oko
+        Drugi korisnici vide prijave i komentare, ali bez vašeg imena. Samo administratori vide ko je poslao prijavu, da bi
+        mogli da provere prijave i spreče zloupotrebu. Lokaciju svi u aplikaciji, pa i vi, vide zaokruženu na oko
         200 m. Tačna lokacija se samo čuva i koristi za analizu izvora mirisa.
       </p>
       <p>
-        Nalog možeš da obrišeš u svakom trenutku, pod „Moj nalog”. Tvoje prijave tada ostaju na mapi, ali bez ikakve veze sa
-        tobom i bez komentara.
+        Nalog možete da obrišete u svakom trenutku, pod „Moj nalog”. Vaše prijave tada ostaju na mapi, ali bez ikakve veze sa
+        vama i bez komentara.
       </p>
       <p>Za podatke je odgovoran: {RESPONSIBLE}.</p>
     </div>

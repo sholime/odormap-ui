@@ -46,11 +46,11 @@ describe('ReportForm', () => {
     render(<ReportForm language="sr" />);
 
     expect(await screen.findByText('Bačka Topola')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Pošalji prijavu' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Pošaljite prijavu' })).toBeDisabled();
 
     await userEvent.click(screen.getByRole('button', { name: /^4/ }));
 
-    expect(screen.getByRole('button', { name: 'Pošalji prijavu' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Pošaljite prijavu' })).toBeEnabled();
   });
 
   it('allows reports outside the known areas, shown as an unknown area', async () => {
@@ -87,7 +87,7 @@ describe('ReportForm', () => {
     expect(screen.getByRole('button', { name: 'Trulo meso' })).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(screen.getByText('Vrsta neprijatnog mirisa (nije obavezno)'));
 
-    await userEvent.click(screen.getByRole('button', { name: 'Ukloni vrstu mirisa' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Uklonite vrstu mirisa' }));
     expect(section.querySelector('summary')).not.toHaveTextContent('Trulo meso');
     expect(section.open).toBe(false);
   });
@@ -103,7 +103,7 @@ describe('ReportForm', () => {
     });
     render(<ReportForm language="sr" />);
 
-    expect(screen.getByText(/Uključi lokaciju \(GPS\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Uključite lokaciju \(GPS\)/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^4/ })).toBeDisabled();
   });
 

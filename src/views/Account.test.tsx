@@ -29,10 +29,10 @@ describe('Account', () => {
     const onLoggedOut = vi.fn();
     render(<Account language="sr" user={ana} onCreateAccount={vi.fn()} onLoggedOut={onLoggedOut} />);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Obriši nalog' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Obrišite nalog' }));
     expect(fetch).not.toHaveBeenCalled();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Da, obriši nalog' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Da, obrišite nalog' }));
     const [url, options] = fetch.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toMatch(/\/api\/v1\/me$/);
     expect(options.method).toBe('DELETE');

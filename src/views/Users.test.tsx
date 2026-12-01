@@ -95,7 +95,7 @@ describe('Users', () => {
     expect(screen.getAllByText('Gost').length).toBeGreaterThan(0);
 
     await userEvent.click(screen.getByRole('button', { name: 'Svi' }));
-    await userEvent.type(screen.getByLabelText('Pretraži po imenu ili emailu'), 'marko@');
+    await userEvent.type(screen.getByLabelText('Pretražite po imenu ili emailu'), 'marko@');
     expect(screen.getByText('Marko Jovanović')).toBeInTheDocument();
     expect(screen.queryByText('Ana Nagy')).not.toBeInTheDocument();
   });
@@ -106,12 +106,12 @@ describe('Users', () => {
     await userEvent.click(await screen.findByText('Marko Jovanović'));
 
     expect(screen.getByText('Email')).toBeInTheDocument(); // signs in with a password
-    await userEvent.click(screen.getByRole('button', { name: 'Blokiraj (ne može da šalje prijave)' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Blokirajte (ne može da šalje prijave)' }));
 
     const patch = fetch.mock.calls.find(([, init]) => init?.method === 'PATCH')!;
     expect(patch[0]).toMatch(new RegExp(`/users/${markoId}$`));
     expect(JSON.parse(patch[1]!.body as string)).toEqual({ blocked: true });
-    expect(await screen.findByRole('button', { name: 'Odblokiraj' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Odblokirajte' })).toBeInTheDocument();
     expect(screen.getByText('Blokiran')).toBeInTheDocument();
   });
 
@@ -120,9 +120,9 @@ describe('Users', () => {
     render(<Users language="sr" currentUserId={adminId} onShowOnMap={() => {}} />);
     await userEvent.click(await screen.findByText('Marko Jovanović'));
 
-    await userEvent.click(screen.getByRole('button', { name: 'Obriši nalog' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Obrišite nalog' }));
     expect(fetch.mock.calls.some(([, init]) => init?.method === 'DELETE')).toBe(false);
-    await userEvent.click(screen.getByRole('button', { name: 'Da, obriši nalog' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Da, obrišite nalog' }));
 
     expect(fetch.mock.calls.some(([url, init]) => init?.method === 'DELETE' && String(url).endsWith(markoId))).toBe(
       true,
@@ -137,9 +137,9 @@ describe('Users', () => {
     await userEvent.click(await screen.findByText('Marko Jovanović'));
 
     await userEvent.click(await screen.findByText('„Kod škole”'));
-    expect(screen.queryByText('Tvoja')).not.toBeInTheDocument();
-    // "Nazad na korisnika" already goes back to the user, so there is no "Vidi korisnika".
-    expect(screen.queryByRole('button', { name: 'Vidi korisnika' })).not.toBeInTheDocument();
+    expect(screen.queryByText('Vaša')).not.toBeInTheDocument();
+    // "Nazad na korisnika" already goes back to the user, so there is no "Pogledajte korisnika".
+    expect(screen.queryByRole('button', { name: 'Pogledajte korisnika' })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: '‹ Nazad na korisnika' }));
     expect(await screen.findByText('Prijave (poslednjih 50)')).toBeVisible();
   });
@@ -149,7 +149,7 @@ describe('Users', () => {
     render(<Users language="sr" currentUserId={adminId} onShowOnMap={() => {}} />);
     await userEvent.click(await screen.findByText('Ana Nagy'));
 
-    expect(screen.getByText('Ovo je tvoj nalog. Menjaš ga na stranici Moj nalog.')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Obriši nalog' })).not.toBeInTheDocument();
+    expect(screen.getByText('Ovo je vaš nalog. Menjate ga na stranici Moj nalog.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Obrišite nalog' })).not.toBeInTheDocument();
   });
 });
