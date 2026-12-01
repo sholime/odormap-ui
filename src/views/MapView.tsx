@@ -4,7 +4,9 @@
 // showing about as much as one area. When the location is not known, it starts on the area
 // chosen last time on "Reports", or else the first area. Reports elsewhere are seen by moving the map.
 // Each dot shows the strength (1 to 5) in its color; the person's own reports have a green ring.
-// Locations of all reports are rounded to about 200 m by the API.
+// Locations of all reports are rounded to about 200 m by the API, so reports from the same
+// place would lie exactly on top of each other. Each dot is therefore moved a little, by its own
+// amount (see spread), so all of them can be seen and tapped.
 // Tapping a dot opens the report on the whole screen.
 //
 // The map is Leaflet with OpenStreetMap tiles (free; the map must name OpenStreetMap, which
@@ -108,7 +110,7 @@ export function MapView({ language, currentUserId, focus: startFocus }: Props) {
     const dots = [...shown]
       .sort((a, b) => a.strength - b.strength)
       .map((report) =>
-        L.marker([report.location.lat, report.location.lon], {
+        L.marker(spread(report), {
           icon: L.divIcon({
             className: '',
             html: `<span class="strength-badge map-dot s${report.strength}${report.isMine ? ' mine' : ''}">${report.strength}</span>`,
@@ -162,6 +164,23 @@ export function MapView({ language, currentUserId, focus: startFocus }: Props) {
       </div>
     </main>
   );
+}
+
+// How far a dot may be moved from its report's rounded place, in degrees: just under half of the
+// API's 0.002° rounding step, so the dot stays inside the same ~200 m square.
+const SPREAD = 0.0009;
+
+/**
+ * Where a report's dot goes: its rounded place, moved by an amount taken from the report's id.
+ * Every report gets its own amount, and the same one on every load, so dots don't jump around.
+ */
+export function spread(report: Pick<PublicReport, 'id' | 'location'>): [number, number] {
+  // A simple string hash (FNV-1a) of the id gives two numbers between 0 and 1.
+  let hash = 2166136261;
+  for (const char of report.id) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+  const first = (hash & 0xffff) / 0xffff;
+  const second = (hash >>> 16) / 0xffff;
+  return [report.location.lat + (first * 2 - 1) * SPREAD, report.location.lon + (second * 2 - 1) * SPREAD];
 }
 
 /** The part of the map to show first (see the top of this file). */
